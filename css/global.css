@@ -1,0 +1,172 @@
+/* Base Styles */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+    font-family: 'Amiri', serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, var(--bg-1, #0f0f23) 0%, var(--bg-2, #1a1a2e) 50%, var(--bg-3, #16213e) 100%);
+    color: var(--text-color, #ffffff);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* app will handle scrolling */
+}
+#app { flex: 1; overflow: auto; }
+
+/* Theme variables (default dark) */
+
+:root {
+    /* Dark theme (refined navy) + new cool-blue accent */
+    --bg-1: #071124;
+    --bg-2: #0b1b35;
+    --bg-3: #102a4a;
+    --card-bg: rgba(255,255,255,0.03);
+    --muted: #9fb0c8;
+    --accent: #4FC3F7; /* soft sky blue */
+    --accent-2: #1E90FF; /* deeper blue for gradients */
+    --accent-rgb: 79,195,247; /* RGB for rgba(...) uses */
+    --primary-start: #0d9488;
+    --primary-end: #0891b2;
+    --text-color: #eaf2fb;
+    /* Neutral and helpers */
+    --neutral-1: #111111;
+    --neutral-2: #333333;
+    --neutral-3: #555555;
+    --muted-light: #cccccc;
+    --muted-dark: #888888;
+    --surface: #1e1e1e;
+    --surface-dark: #1a1a2e;
+    --highlight: #0d7377;
+}
+
+/* Light theme (soft blue) */
+.light {
+    --bg-1: #f7fafc;
+    --bg-2: #edf2f7;
+    --bg-3: #e2e8f0;
+    --card-bg: #ffffff;
+    --muted: #4a5568;
+    --accent: #3182ce;
+    --primary-start: #2b6cb0;
+    --primary-end: #3182ce;
+    --text-color: #2d3748;
+    --surface: #ffffff;
+    --surface-dark: #f7fafc;
+    --neutral-1: #1a202c;
+    --neutral-2: #cbd5e0;
+    --neutral-3: #a0aec0;
+}
+
+/* Make screens look like cards on top of background */
+.screen {
+    background: var(--card-bg);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+}
+
+/* Screen Management */
+.screen {
+    display: none;
+    padding: 20px;
+    /* let #app provide the scroll; ensure content isn't hidden by nav */
+    min-height: calc(100vh - 120px);
+    padding-bottom: 120px; /* space for bottom nav */
+    overflow-y: auto;
+    animation: fadeIn 0.3s ease-in-out;
+}
+.screen.active {
+    display: block;
+    animation: slideIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Buttons */
+.btn-primary {
+    background: linear-gradient(135deg, #0d7377 0%, #14b8a6 100%);
+    color: #ffffff;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(13, 115, 119, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.btn-primary:hover {
+    background: linear-gradient(135deg, #0a5a5d 0%, #0f8a7a 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(13, 115, 119, 0.4);
+}
+.btn-secondary {
+    background: linear-gradient(135deg, #374151 0%, #4b5563 100%);
+    color: var(--accent);
+    border: 2px solid var(--accent);
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+.btn-secondary:hover {
+    background: linear-gradient(135deg, #4b5563 0%, #6b7280 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Bottom Navigation */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background: linear-gradient(135deg, #1e1e2e 0%, #2a2a3e 100%);
+    display: flex; /* Visible by default */
+    justify-content: space-around;
+    padding: 16px;
+    border-top: 2px solid var(--accent);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+}
+.nav-btn {
+    background: none;
+    border: none;
+    color: #ffffff70;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 8px 12px;
+    border-radius: 12px;
+    position: relative;
+}
+.nav-btn.active {
+    color: var(--accent);
+    background: rgba(var(--accent-rgb), 0.1);
+    transform: scale(1.1);
+}
+.nav-btn:hover {
+    color: #ffffff;
+    transform: scale(1.05);
+}
+
+/* Utility classes */
+.hidden { display: none; }

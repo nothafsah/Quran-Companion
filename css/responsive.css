@@ -1,0 +1,4 @@
+@media (max-width: 768px) {
+    .bottom-nav { padding: 8px; }
+    .nav-btn { font-size: 14px; }
+}
